@@ -24,6 +24,18 @@ Annotate:
 */
 
 
+function findOrangeNames(kitties) {
+  let filteredKitties = kitties.filter((kitty) => {
+    return kitty.color == 'orange'
+  })
+
+  return filteredKitties.map((kitty) => {
+    return kitty.name
+  })
+}
+
+console.log(findOrangeNames(kitties))
+
 /*
 Level 2
 
@@ -56,7 +68,13 @@ Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function sortByAge(kitties) {
+  return kitties.sort((a,b) => {
+    return b.age - a.age
+  })
+}
 
+//console.log(sortByAge(kitties))
 /*
 Level 3
 
@@ -84,6 +102,13 @@ Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
   
+
+function growUp(kitties) {
+  return kitties.map((kitty) => {
+    kitty.age +=2
+    return kitty
+  })
+}
 
 /*
 Level 4
@@ -155,8 +180,8 @@ Annotation:
 
 
 
-// module.exports = {
-//   findOrangeNames,
-//   sortByAge,
-//   growUp
-// };
+module.exports = {
+  findOrangeNames,
+  sortByAge,
+  growUp
+};

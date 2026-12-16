@@ -28,7 +28,19 @@ Annotate:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function findClubMembers(clubs) {
+  return clubs.reduce((acc, club) => {
+    club.members.forEach((member) => {
+      if (!acc[member]) {
+        acc[member] = []
+      }
+      acc[member].push(club.club)
+    })
+    return acc
+  }, {})
+}
 
+//console.log(findClubMembers(clubs))
 
 /*
 Level 2
@@ -46,6 +58,6 @@ Annotation:
 
 
 
-// module.exports = {
-//   findClubMembers
-// };
+module.exports = {
+  findClubMembers
+};

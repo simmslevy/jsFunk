@@ -23,6 +23,16 @@ Annotate:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function findEnrolledStudents() {
+  let enrolledStudents = students.filter((student) => {
+    return student.enrolled
+  })
+
+  return enrolledStudents.map((student) => {
+    return student.name
+  })
+}
+// console.log(findEnrolledStudents(students))
 
 /*
 Level 2
@@ -44,7 +54,20 @@ Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function getAverageGrade(name) {
+  let student = students.filter((student) => {
+    return student.name == name
+  })
 
+  let sum = student[0].grades.reduce((acc, grade) => {
+    acc += grade
+    return acc
+  }, 0 )
+
+  return sum / student[0].grades.length
+}
+
+//console.log(getAverageGrade('John'))
 /*
 Level 3
 
@@ -60,7 +83,17 @@ e.g.
 Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
+function findBestAverageGrade() {
+  let bestStudent = students[0].name
 
+  students.forEach((student) => {
+    if (getAverageGrade(student.name) > getAverageGrade(bestStudent)) {
+      bestStudent = student.name
+    }
+  })
+
+  return bestStudent
+}
 
 /*
 Level 4
@@ -77,8 +110,8 @@ Annotation:
 */
 
 
-// module.exports = {
-//   findEnrolledStudents,
-//   getAverageGrade,
-//   findBestAverageGrade
-// };
+module.exports = {
+  findEnrolledStudents,
+  getAverageGrade,
+  findBestAverageGrade
+};
