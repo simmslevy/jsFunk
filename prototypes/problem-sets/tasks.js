@@ -22,7 +22,23 @@ e.g.
 Annotate:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
+function getAverageTime(status) {
+  let taskCount = 0;
+  let sum = tasks.reduce((acc, task) => {
+    if (task.status == status) {
+      acc += task.minutesNeeded
+      taskCount += 1
+    }
+    return acc
+  }, 0)
+  let average =  sum / taskCount
 
+  return `The average time for all ${status} tasks is ${average} minutes.`
+}
+
+console.log(getAverageTime('inProgress'));
+console.log(getAverageTime('complete'));
+console.log(getAverageTime('inTriage'));
 
 /*
 Level 2
@@ -44,7 +60,18 @@ Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function getTasksByPerson(person) {
+  let personTasks = [];
+  tasks.forEach((task) => {
+    if (task.assignedTo == person) {
+      personTasks.push(task.taskName)
+    }
+  })
+  return personTasks
+}
 
+console.log(getTasksByPerson("Leta"))
+console.log(getTasksByPerson("Travis"))
 /*
 Level 3
 
@@ -66,6 +93,18 @@ Annotation:
   After you find a solution, write out the steps of that solution.  Break them down as much as possible. 
 */
 
+function getStatusTimes() {
+  let statusTimes = {}
+  tasks.forEach((task) => {
+    if (!statusTimes[task.status]) {
+      statusTimes[task.status] = 0
+    }
+    statusTimes[task.status] += task.minutesNeeded
+  })
+  return statusTimes
+}
+
+console.log(getStatusTimes())
 
 /*
 Level 4
@@ -105,8 +144,8 @@ Annotation:
 */
 
 
-// module.exports = {
-//   getAverageTime,
-//   getTasksByPerson,
-//   getStatusTimes
-// };
+module.exports = {
+  getAverageTime,
+  getTasksByPerson,
+  getStatusTimes
+};
